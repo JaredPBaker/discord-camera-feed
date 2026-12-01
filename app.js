@@ -142,14 +142,34 @@ async function startRecording() {
     mediaRecorder.ondataavailable = (e) => {
       if (e.data.size > 0) chunks.push(e.data);
     };
-    mediaRecorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'video/webm' });
+    mediaRecorder.onstop = async () => {
+      const mime = mediaRecorder.mimeType || 'video/webm';
+      const blob = new Blob(chunks, { type: mime });
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const filename = `recording-${Date.now()}.${ext}`;
+      const file = new File([blob], filename, { type: mime });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Camera recording'
+          });
+          statusEl.textContent = 'Shared — use Save Video / Photos if available';
+          return;
+        } catch (err) {
+          if (err.name !== 'AbortError') console.error(err);
+        }
+      }
+
+      // Fallback download
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `recording-${Date.now()}.webm`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+      statusEl.textContent = 'Downloaded — open the file to save to Photos';
       chunks = [];
     };
     mediaRecorder.start();
