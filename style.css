@@ -181,6 +181,28 @@ body {
   font-size: 20px;
 }
 
+.mobile-channels {
+  display: none;
+  margin-left: auto;
+  gap: 4px;
+}
+
+.mobile-ch {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-ch.active {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-normal);
+}
+
 .chat-view {
   flex: 1;
   display: flex;
@@ -348,33 +370,42 @@ body {
 
 @media (max-width: 768px) {
   .server-rail,
-  .members {
+  .members,
+  .sidebar {
     display: none;
   }
 
-  .sidebar {
-    width: 140px;
+  .mobile-channels {
+    display: flex;
   }
 
-  .server-header h2 {
-    font-size: 16px;
+  .main {
+    width: 100%;
   }
 
-  .channel {
-    font-size: 14px;
-    padding: 8px 6px;
+  .top-bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 12px;
   }
 
   .camera-view {
-    padding: 8px;
+    padding: 12px;
   }
 
   #camera-preview {
-    max-height: 40vh;
+    max-height: 55vh;
+    width: 100%;
   }
 
   .cam-btn {
-    padding: 12px 14px;
-    font-size: 15px;
+    padding: 14px 18px;
+    font-size: 16px;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .camera-controls {
+    width: 100%;
   }
 }

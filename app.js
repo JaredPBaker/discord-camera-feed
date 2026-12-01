@@ -3,6 +3,7 @@ const currentChannelEl = document.getElementById('current-channel');
 const chatView = document.getElementById('chat-view');
 const cameraView = document.getElementById('camera-view');
 const channels = document.querySelectorAll('.channel');
+const mobileChannels = document.querySelectorAll('.mobile-ch');
 
 const users = [
   { name: 'Alex', color: '#5865F2' },
@@ -82,12 +83,22 @@ function showChannel(name) {
   }
 }
 
+function setActiveChannel(name) {
+  channels.forEach(c => c.classList.toggle('active', c.dataset.channel === name));
+  mobileChannels.forEach(c => c.classList.toggle('active', c.dataset.channel === name));
+  showChannel(name);
+}
+
 // Channel switching
 channels.forEach(ch => {
   ch.addEventListener('click', () => {
-    channels.forEach(c => c.classList.remove('active'));
-    ch.classList.add('active');
-    showChannel(ch.dataset.channel);
+    setActiveChannel(ch.dataset.channel);
+  });
+});
+
+mobileChannels.forEach(ch => {
+  ch.addEventListener('click', () => {
+    setActiveChannel(ch.dataset.channel);
   });
 });
 

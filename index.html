@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Discord Cam Feed</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="app">
@@ -38,6 +38,11 @@
       <div class="top-bar">
         <span class="hash">#</span>
         <span class="channel-name" id="current-channel">general</span>
+        <div class="mobile-channels">
+          <button class="mobile-ch active" data-channel="general">general</button>
+          <button class="mobile-ch" data-channel="camera">camera</button>
+          <button class="mobile-ch" data-channel="random">random</button>
+        </div>
       </div>
 
       <!-- Chat view -->
@@ -83,6 +88,6 @@
       </div>
     </div>
   </div>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
