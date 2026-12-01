@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Cam Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Server rail -->
+    <div class="server-rail">
+      <div class="server-icon active" title="Home">D</div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="server-header">
+        <h2>Discord Cam</h2>
+      </div>
+      <div class="channels">
+        <div class="channel-category">TEXT CHANNELS</div>
+        <div class="channel active" data-channel="general"># general</div>
+        <div class="channel" data-channel="camera"># camera</div>
+        <div class="channel" data-channel="random"># random</div>
+      </div>
+      <div class="user-dock">
+        <div class="avatar">You</div>
+        <div class="user-info">
+          <div class="username">You</div>
+          <div class="status">Online</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      <div class="top-bar">
+        <span class="hash">#</span>
+        <span class="channel-name" id="current-channel">general</span>
+      </div>
+
+      <!-- Chat view -->
+      <div class="chat-view" id="chat-view">
+        <div class="messages" id="messages"></div>
+        <div class="composer">
+          <input type="text" id="message-input" placeholder="Message #general" disabled>
+        </div>
+      </div>
+
+      <!-- Camera view -->
+      <div class="camera-view hidden" id="camera-view">
+        <div class="camera-container">
+          <video id="camera-preview" autoplay playsinline muted></video>
+          <div class="camera-controls">
+            <button id="front-btn" class="cam-btn">Front Camera</button>
+            <button id="rear-btn" class="cam-btn">Rear Camera</button>
+            <button id="stop-btn" class="cam-btn stop">Stop</button>
+          </div>
+          <div class="cam-status" id="cam-status">Camera off</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Members / camera status sidebar -->
+    <div class="members">
+      <div class="members-header">Online — 4</div>
+      <div class="member">
+        <div class="avatar online" style="background:#5865F2">A</div>
+        <span>Alex</span>
+      </div>
+      <div class="member">
+        <div class="avatar online" style="background:#57F287">B</div>
+        <span>Blair</span>
+      </div>
+      <div class="member">
+        <div class="avatar" style="background:#FEE75C;color:#000">C</div>
+        <span>Casey</span>
+      </div>
+      <div class="member">
+        <div class="avatar" style="background:#EB459E">D</div>
+        <span>Drew</span>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
