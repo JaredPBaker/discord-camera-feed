@@ -2,91 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discord Cam Feed</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Discord Cam</title>
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div class="app">
-    <!-- Server rail -->
-    <div class="server-rail">
-      <div class="server-icon active" title="Home">D</div>
-    </div>
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-      <div class="server-header">
-        <h2>Discord Cam</h2>
-      </div>
-      <div class="channels">
-        <div class="channel-category">TEXT CHANNELS</div>
-        <div class="channel active" data-channel="general"># general</div>
-        <div class="channel" data-channel="camera"># camera</div>
-        <div class="channel" data-channel="random"># random</div>
-      </div>
-      <div class="user-dock">
-        <div class="avatar">You</div>
-        <div class="user-info">
-          <div class="username">You</div>
-          <div class="status">Online</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main content -->
-    <div class="main">
-      <div class="top-bar">
+    <div class="top-bar">
+      <button class="back-btn">‹</button>
+      <div class="channel-title">
         <span class="hash">#</span>
-        <span class="channel-name" id="current-channel">general</span>
-        <div class="mobile-channels">
-          <button class="mobile-ch active" data-channel="general">general</button>
-          <button class="mobile-ch" data-channel="camera">camera</button>
-          <button class="mobile-ch" data-channel="random">random</button>
-        </div>
+        <span id="current-channel">sports-cards</span>
       </div>
-
-      <!-- Chat view -->
-      <div class="chat-view" id="chat-view">
-        <div class="messages" id="messages"></div>
-        <div class="composer">
-          <input type="text" id="message-input" placeholder="Message #general" disabled>
-        </div>
-      </div>
-
-      <!-- Camera view -->
-      <div class="camera-view hidden" id="camera-view">
-        <div class="camera-container">
-          <div class="camera-controls">
-            <button id="front-btn" class="cam-btn">Front</button>
-            <button id="rear-btn" class="cam-btn">Rear</button>
-            <button id="record-btn" class="cam-btn record">Record</button>
-          </div>
-          <div class="cam-status" id="cam-status">Ready · Front camera</div>
-        </div>
+      <div class="top-actions">
+        <button class="icon-btn">⌕</button>
       </div>
     </div>
 
-    <!-- Members / camera status sidebar -->
-    <div class="members">
-      <div class="members-header">Online — 4</div>
-      <div class="member">
-        <div class="avatar online" style="background:#5865F2">A</div>
-        <span>Alex</span>
-      </div>
-      <div class="member">
-        <div class="avatar online" style="background:#57F287">B</div>
-        <span>Blair</span>
-      </div>
-      <div class="member">
-        <div class="avatar" style="background:#FEE75C;color:#000">C</div>
-        <span>Casey</span>
-      </div>
-      <div class="member">
-        <div class="avatar" style="background:#EB459E">D</div>
-        <span>Drew</span>
+    <div class="messages" id="messages"></div>
+
+    <div class="composer">
+      <button class="plus-btn">+</button>
+      <input type="text" placeholder="Message #sports-cards" disabled>
+      <div class="composer-actions">
+        <button id="front-btn" class="icon-btn" title="Front camera">🎁</button>
+        <button id="rear-btn" class="icon-btn" title="Rear camera">😊</button>
+        <button id="record-btn" class="icon-btn record" title="Record">🎤</button>
       </div>
     </div>
+
+    <div class="status-bar" id="cam-status">Ready · Front</div>
   </div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

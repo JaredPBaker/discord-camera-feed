@@ -1,40 +1,32 @@
 const messagesEl = document.getElementById('messages');
-const currentChannelEl = document.getElementById('current-channel');
-const chatView = document.getElementById('chat-view');
-const cameraView = document.getElementById('camera-view');
-const channels = document.querySelectorAll('.channel');
-const mobileChannels = document.querySelectorAll('.mobile-ch');
+const statusEl = document.getElementById('cam-status');
+const recordBtn = document.getElementById('record-btn');
 
 const users = [
-  { name: 'Alex', color: '#5865F2' },
-  { name: 'Blair', color: '#57F287' },
-  { name: 'Casey', color: '#FEE75C' },
-  { name: 'Drew', color: '#EB459E' },
-  { name: 'Eden', color: '#ED4245' },
-  { name: 'Frankie', color: '#F47B67' }
+  { name: 'Arlon Gemini', color: '#5865F2' },
+  { name: 'Charpasm Chim', color: '#EB459E' },
+  { name: 'Keith Bourignon', color: '#57F287' },
+  { name: 'Alex', color: '#FEE75C' },
+  { name: 'Blair', color: '#ED4245' },
+  { name: 'Casey', color: '#F47B67' }
 ];
 
 const fakeMessages = [
-  "Anyone else seeing the new update?",
-  "This camera feature is wild",
-  "Rear camera works better outside",
-  "Just testing the front facing one",
-  "Messages keep coming in",
-  "Looks pretty close to Discord",
-  "Can you switch cameras smoothly?",
-  "Night mode would be cool",
-  "Who's online right now?",
-  "The feed is actually live",
-  "Try the rear button",
-  "Front camera is good for selfies",
-  "Permissions needed for camera",
-  "On mobile this should work great",
-  "Desktop might only have one camera",
-  "Scrolling should feel natural",
-  "Fake users but real vibes",
-  "Channel switching works",
-  "Video preview in the camera tab",
-  "Stop button kills the stream"
+  "So many Ichiro cards!",
+  "This pull is crazy",
+  "Anyone else collecting Mariners?",
+  "Just got a new auto in the mail",
+  "The market is wild right now",
+  "Looking for a clean 90s insert",
+  "Who has the best recent pull?",
+  "Sending offers on a few cards",
+  "Love the color matching on that one",
+  "Just finished a trade",
+  "New set drops tomorrow",
+  "That refractor looks clean",
+  "Anyone going to the card show?",
+  "Prices are all over the place",
+  "Just added to the PC"
 ];
 
 function randomItem(arr) {
@@ -45,7 +37,7 @@ function addMessage() {
   const user = randomItem(users);
   const text = randomItem(fakeMessages);
   const now = new Date();
-  const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
   const msg = document.createElement('div');
   msg.className = 'message';
@@ -63,48 +55,10 @@ function addMessage() {
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-// Seed some messages
-for (let i = 0; i < 8; i++) {
-  setTimeout(addMessage, i * 200);
-}
+for (let i = 0; i < 6; i++) setTimeout(addMessage, i * 150);
+setInterval(addMessage, 4000);
 
-// Live feed
-setInterval(addMessage, 3500);
-
-function showChannel(name) {
-  currentChannelEl.textContent = name;
-  if (name === 'camera') {
-    chatView.classList.add('hidden');
-    cameraView.classList.remove('hidden');
-  } else {
-    chatView.classList.remove('hidden');
-    cameraView.classList.add('hidden');
-    if (isRecording) stopRecording();
-  }
-}
-
-function setActiveChannel(name) {
-  channels.forEach(c => c.classList.toggle('active', c.dataset.channel === name));
-  mobileChannels.forEach(c => c.classList.toggle('active', c.dataset.channel === name));
-  showChannel(name);
-}
-
-// Channel switching
-channels.forEach(ch => {
-  ch.addEventListener('click', () => {
-    setActiveChannel(ch.dataset.channel);
-  });
-});
-
-mobileChannels.forEach(ch => {
-  ch.addEventListener('click', () => {
-    setActiveChannel(ch.dataset.channel);
-  });
-});
-
-// Camera recording (no preview)
-const statusEl = document.getElementById('cam-status');
-const recordBtn = document.getElementById('record-btn');
+// Camera recording
 let facingMode = 'user';
 let currentStream = null;
 let mediaRecorder = null;
@@ -113,9 +67,7 @@ let isRecording = false;
 
 function updateStatus() {
   const cam = facingMode === 'user' ? 'Front' : 'Rear';
-  statusEl.textContent = isRecording
-    ? `Recording · ${cam} camera`
-    : `Ready · ${cam} camera`;
+  statusEl.textContent = isRecording ? `Recording · ${cam}` : `Ready · ${cam}`;
 }
 
 document.getElementById('front-btn').addEventListener('click', () => {
@@ -151,58 +103,47 @@ async function startRecording() {
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            files: [file],
-            title: 'Camera recording'
-          });
-          statusEl.textContent = 'Shared — use Save Video / Photos if available';
+          await navigator.share({ files: [file], title: 'Camera recording' });
+          statusEl.textContent = 'Shared — Save to Photos if available';
           return;
         } catch (err) {
           if (err.name !== 'AbortError') console.error(err);
         }
       }
 
-      // Fallback download
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
-      statusEl.textContent = 'Downloaded — open the file to save to Photos';
+      statusEl.textContent = 'Downloaded';
       chunks = [];
     };
     mediaRecorder.start();
     isRecording = true;
-    recordBtn.textContent = 'Stop';
     recordBtn.classList.add('recording');
     updateStatus();
   } catch (err) {
     console.error(err);
-    statusEl.textContent = 'Camera access denied or unavailable';
+    statusEl.textContent = 'Camera access denied';
   }
 }
 
 function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-    mediaRecorder.stop();
-  }
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
   if (currentStream) {
     currentStream.getTracks().forEach(t => t.stop());
     currentStream = null;
   }
   isRecording = false;
-  recordBtn.textContent = 'Record';
   recordBtn.classList.remove('recording');
   updateStatus();
 }
 
 recordBtn.addEventListener('click', () => {
-  if (isRecording) {
-    stopRecording();
-  } else {
-    startRecording();
-  }
+  if (isRecording) stopRecording();
+  else startRecording();
 });
 
 updateStatus();
