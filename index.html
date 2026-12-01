@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Discord Cam Feed</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="app">
@@ -56,13 +56,12 @@
       <!-- Camera view -->
       <div class="camera-view hidden" id="camera-view">
         <div class="camera-container">
-          <video id="camera-preview" autoplay playsinline muted></video>
           <div class="camera-controls">
-            <button id="front-btn" class="cam-btn">Front Camera</button>
-            <button id="rear-btn" class="cam-btn">Rear Camera</button>
-            <button id="stop-btn" class="cam-btn stop">Stop</button>
+            <button id="front-btn" class="cam-btn">Front</button>
+            <button id="rear-btn" class="cam-btn">Rear</button>
+            <button id="record-btn" class="cam-btn record">Record</button>
           </div>
-          <div class="cam-status" id="cam-status">Camera off</div>
+          <div class="cam-status" id="cam-status">Ready · Front camera</div>
         </div>
       </div>
     </div>
@@ -88,6 +87,6 @@
       </div>
     </div>
   </div>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

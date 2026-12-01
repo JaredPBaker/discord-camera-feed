@@ -76,10 +76,10 @@ function showChannel(name) {
   if (name === 'camera') {
     chatView.classList.add('hidden');
     cameraView.classList.remove('hidden');
-    if (!currentStream) startCamera('user');
   } else {
     chatView.classList.remove('hidden');
     cameraView.classList.add('hidden');
+    if (isRecording) stopRecording();
   }
 }
 
@@ -102,38 +102,87 @@ mobileChannels.forEach(ch => {
   });
 });
 
-// Camera controls
-const video = document.getElementById('camera-preview');
+// Camera recording (no preview)
 const statusEl = document.getElementById('cam-status');
+const recordBtn = document.getElementById('record-btn');
+let facingMode = 'user';
 let currentStream = null;
+let mediaRecorder = null;
+let chunks = [];
+let isRecording = false;
 
-async function startCamera(facingMode) {
-  if (currentStream) {
-    currentStream.getTracks().forEach(t => t.stop());
-  }
+function updateStatus() {
+  const cam = facingMode === 'user' ? 'Front' : 'Rear';
+  statusEl.textContent = isRecording
+    ? `Recording · ${cam} camera`
+    : `Ready · ${cam} camera`;
+}
+
+document.getElementById('front-btn').addEventListener('click', () => {
+  if (isRecording) return;
+  facingMode = 'user';
+  updateStatus();
+});
+
+document.getElementById('rear-btn').addEventListener('click', () => {
+  if (isRecording) return;
+  facingMode = 'environment';
+  updateStatus();
+});
+
+async function startRecording() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: facingMode } },
-      audio: false
+      audio: true
     });
     currentStream = stream;
-    video.srcObject = stream;
-    statusEl.textContent = facingMode === 'user' ? 'Front camera active' : 'Rear camera active';
+    chunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
+    };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `recording-${Date.now()}.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+      chunks = [];
+    };
+    mediaRecorder.start();
+    isRecording = true;
+    recordBtn.textContent = 'Stop';
+    recordBtn.classList.add('recording');
+    updateStatus();
   } catch (err) {
     console.error(err);
     statusEl.textContent = 'Camera access denied or unavailable';
-    video.srcObject = null;
   }
 }
 
-document.getElementById('front-btn').addEventListener('click', () => startCamera('user'));
-document.getElementById('rear-btn').addEventListener('click', () => startCamera('environment'));
-
-document.getElementById('stop-btn').addEventListener('click', () => {
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+  }
   if (currentStream) {
     currentStream.getTracks().forEach(t => t.stop());
     currentStream = null;
-    video.srcObject = null;
-    statusEl.textContent = 'Camera off';
+  }
+  isRecording = false;
+  recordBtn.textContent = 'Record';
+  recordBtn.classList.remove('recording');
+  updateStatus();
+}
+
+recordBtn.addEventListener('click', () => {
+  if (isRecording) {
+    stopRecording();
+  } else {
+    startRecording();
   }
 });
+
+updateStatus();
