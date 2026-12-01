@@ -23,12 +23,14 @@ body {
   background: var(--bg-frame);
   color: var(--text-normal);
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
 .app {
   display: flex;
   height: 100vh;
+  height: 100dvh;
 }
 
 .server-rail {
@@ -39,6 +41,7 @@ body {
   align-items: center;
   padding-top: 12px;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .server-icon {
@@ -66,6 +69,7 @@ body {
   background: var(--bg-secondary);
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .server-header {
@@ -127,6 +131,7 @@ body {
   font-size: 12px;
   font-weight: 600;
   position: relative;
+  flex-shrink: 0;
 }
 
 .avatar.online::after {
@@ -156,6 +161,7 @@ body {
   background: var(--bg-primary);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .top-bar {
@@ -167,6 +173,7 @@ body {
   box-shadow: 0 1px 0 rgba(0,0,0,0.1);
   font-weight: 600;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .hash {
@@ -178,6 +185,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
 }
 
 .messages {
@@ -197,7 +205,6 @@ body {
 .message .avatar {
   width: 40px;
   height: 40px;
-  flex-shrink: 0;
 }
 
 .message-content .header {
@@ -224,6 +231,7 @@ body {
 
 .composer {
   padding: 0 16px 24px;
+  flex-shrink: 0;
 }
 
 .composer input {
@@ -242,11 +250,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
+  min-height: 0;
 }
 
-.camera-view.hidden {
-  display: none;
+.hidden {
+  display: none !important;
 }
 
 .camera-container {
@@ -260,7 +269,7 @@ body {
 
 #camera-preview {
   width: 100%;
-  max-height: 480px;
+  max-height: 50vh;
   background: #000;
   border-radius: 8px;
   object-fit: cover;
@@ -300,6 +309,7 @@ body {
 .cam-status {
   color: var(--text-muted);
   font-size: 14px;
+  text-align: center;
 }
 
 .members {
@@ -307,6 +317,7 @@ body {
   background: var(--bg-secondary);
   padding: 16px 8px;
   overflow-y: auto;
+  flex-shrink: 0;
 }
 
 .members-header {
@@ -340,7 +351,30 @@ body {
   .members {
     display: none;
   }
+
   .sidebar {
-    width: 200px;
+    width: 140px;
+  }
+
+  .server-header h2 {
+    font-size: 16px;
+  }
+
+  .channel {
+    font-size: 14px;
+    padding: 8px 6px;
+  }
+
+  .camera-view {
+    padding: 8px;
+  }
+
+  #camera-preview {
+    max-height: 40vh;
+  }
+
+  .cam-btn {
+    padding: 12px 14px;
+    font-size: 15px;
   }
 }

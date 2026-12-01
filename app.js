@@ -70,21 +70,24 @@ for (let i = 0; i < 8; i++) {
 // Live feed
 setInterval(addMessage, 3500);
 
+function showChannel(name) {
+  currentChannelEl.textContent = name;
+  if (name === 'camera') {
+    chatView.classList.add('hidden');
+    cameraView.classList.remove('hidden');
+    if (!currentStream) startCamera('user');
+  } else {
+    chatView.classList.remove('hidden');
+    cameraView.classList.add('hidden');
+  }
+}
+
 // Channel switching
 channels.forEach(ch => {
   ch.addEventListener('click', () => {
     channels.forEach(c => c.classList.remove('active'));
     ch.classList.add('active');
-    const name = ch.dataset.channel;
-    currentChannelEl.textContent = name;
-
-    if (name === 'camera') {
-      chatView.classList.add('hidden');
-      cameraView.classList.remove('hidden');
-    } else {
-      chatView.classList.remove('hidden');
-      cameraView.classList.add('hidden');
-    }
+    showChannel(ch.dataset.channel);
   });
 });
 
@@ -122,9 +125,4 @@ document.getElementById('stop-btn').addEventListener('click', () => {
     video.srcObject = null;
     statusEl.textContent = 'Camera off';
   }
-});
-
-// Auto-start front on camera channel if possible
-document.querySelector('[data-channel="camera"]').addEventListener('click', () => {
-  if (!currentStream) startCamera('user');
 });
